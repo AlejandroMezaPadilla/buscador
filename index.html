@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Buscador de Palabras</title>
+  <title>Buscador y Reemplazo de Palabras</title>
 
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
@@ -48,13 +48,13 @@
       background: #f2f2f2;
     }
 
-    .search-area {
+    .search-area, .replace-area {
       display: flex;
       gap: 10px;
       margin-top: 15px;
     }
 
-    #searchInput {
+    input[type="text"] {
       flex: 1;
       padding: 10px;
       font-size: 16px;
@@ -63,20 +63,20 @@
       outline: none;
     }
 
-    #searchBtn {
-      background: #00c851;
-      color: white;
+    button {
       border: none;
       border-radius: 8px;
       padding: 10px 20px;
       font-size: 16px;
       cursor: pointer;
       transition: 0.3s;
+      color: #fff;
     }
 
-    #searchBtn:hover {
-      background: #009c3b;
-    }
+    #searchBtn { background: #00c851; }
+    #searchBtn:hover { background: #009c3b; }
+    #replaceBtn { background: #ff3547; }
+    #replaceBtn:hover { background: #c32f3c; }
 
     .counter {
       margin-top: 15px;
@@ -106,7 +106,7 @@
 </head>
 <body>
   <div class="container">
-    <h1>🔍 Buscador de Palabras</h1>
+    <h1> Buscador y Reemplazo de Palabras</h1>
 
     <div class="inputs">
       <textarea id="textInput" placeholder="Escribe o pega aquí tu texto..."></textarea>
@@ -115,13 +115,19 @@
         <input type="text" id="searchInput" placeholder="Palabra a buscar..." />
         <button id="searchBtn">Buscar</button>
       </div>
+
+      <div class="replace-area">
+        <input type="text" id="replaceInput" placeholder="Palabra de reemplazo..." />
+        <button id="replaceBtn">Reemplazar</button>
+      </div>
     </div>
 
     <div id="counter" class="counter">Coincidencias encontradas: 0 | Espacios en el texto: 0</div>
 
     <div id="result" class="result"><em>No hay texto para mostrar.</em></div>
+    <div id="modifiedResult" class="result"><em>Texto modificado aparecerá aquí.</em></div>
   </div>
 
-  <script src="./dist/index.js"></script>
+  <script type="module" src="./bundle.js"></script>
 </body>
 </html>
